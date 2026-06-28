@@ -1,0 +1,55 @@
+[gd_scene load_steps=6 format=3 uid="uid://l7xyp8pqy1i8"]
+
+[ext_resource type="Script" uid="uid://blr7hpn2cc1k4" path="res://scripts/countdown.gd" id="1_4rwbn"]
+[ext_resource type="Texture2D" uid="uid://clhnf7e1becql" path="res://pictures/Re-ZERO-s4.webp" id="2_36pj8"]
+[ext_resource type="FontFile" uid="uid://n02d0g2vav6u" path="res://fonts/IMFellEnglishSC-Regular.ttf" id="3_0xc00"]
+[ext_resource type="AudioStream" uid="uid://bljcvrniys8od" path="res://audio/recollect_rezero.mp3" id="4_4rwbn"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_c8cft"]
+font = ExtResource("3_0xc00")
+font_size = 86
+font_color = Color(0.80784315, 0.40784314, 0.84705883, 1)
+outline_size = 7
+outline_color = Color(0.9033823, 0.9308207, 0.9457173, 1)
+
+[node name="Countdown" type="Node2D"]
+script = ExtResource("1_4rwbn")
+
+[node name="Background" type="Sprite2D" parent="."]
+scale = Vector2(0.472441, 0.472441)
+texture = ExtResource("2_36pj8")
+
+[node name="Camera2D" type="Camera2D" parent="."]
+
+[node name="Control" type="Control" parent="Camera2D"]
+layout_mode = 3
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = 52.0
+offset_top = 44.0
+offset_right = 252.0
+offset_bottom = 164.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+tooltip_text = "Test"
+
+[node name="Counter" type="Label" parent="Camera2D/Control"]
+layout_mode = 0
+offset_left = -274.0
+offset_top = 5.0
+offset_right = 172.0
+offset_bottom = 201.0
+text = "110:12:38:15"
+label_settings = SubResource("LabelSettings_c8cft")
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("4_4rwbn")
+volume_db = -16.0
